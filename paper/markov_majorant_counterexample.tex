@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Counterexample to the Folklore Conjecture on Markov's Inequality with a Majorant}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We refute the mathematical folklore conjecture for \textbf{Problem~1: Markov inequality with a majorant} from Geno Nikolov's section in L.~Kryvonos (ed.), \emph{Open problems on polynomials, their zero distribution and related questions: 2023} (\texttt{arXiv:2312.07754}, \texttt{Sofia\_Open\_problems.tex} lines~653--678). At $n=5$ and derivative order $k=1$, we exhibit the smooth strictly positive even quartic majorant $\mu(x) = 2000 x^4 - 3215 x^2 + 1296$ on $[-1, 1]$. We prove that its $5$-th snake polynomial is uniquely $\pm \omega(x)$ with $\omega(x) = 2500 x^5 - 4075 x^3 + 1656 x$, whose derivative satisfies $\|\omega'\|_{[-1,1]} = 1931$, whereas $p := \mu \in \mathcal{P}_4 \subset \mathcal{P}_5$ satisfies $|p(x)| \le \mu(x)$ on $[-1,1]$ and $|p'(1/2)| = 2215 > 1931$. The uniqueness theorem for arbitrary $n$ over any linearly ordered field and the full counterexample are formalized in pure Lean~4 (\texttt{v4.36.0}, zero external imports) and verified in Python using exact rational arithmetic.
+\end{abstract}
+
+\section{Problem Statement and Main Result}
+Let $\mathcal{P}_n$ denote the space of real algebraic polynomials of degree at most $n$, equipped with the uniform norm $\|f\| = \sup_{x \in [-1,1]} |f(x)|$. Given a continuous majorant $\mu \in C[-1,1]$ with $\mu \ge 0$, the $n$-th snake polynomial $\omega_\mu \in \mathcal{P}_n$ is uniquely determined (up to sign $\pm 1$) by $|\omega_\mu(x)| \le \mu(x)$ for all $x \in [-1,1]$ together with the alternation property $\omega_\mu(\tau_i^*) = \varepsilon (-1)^i \mu(\tau_i^*)$ at $n+1$ nodes $1 \ge \tau_0^* > \dots > \tau_n^* \ge -1$ ($\varepsilon \in \{1,-1\}$). For $1 \le k \le n$, Problem~1 of \texttt{arXiv:2312.07754} (lines~653--678) recalls the folklore conjecture that $\omega_\mu$ maximizes $\|p^{(k)}\|$ among all $p \in \mathcal{P}_n$ satisfying $|p(x)| \le \mu(x)$ on $[-1,1]$.
+
+\begin{theorem}[Counterexample at $n=5$, $k=1$]
+Let $\mu(x) = 2000 x^4 - 3215 x^2 + 1296$. Then:
+\begin{enumerate}
+\item $\mu(x) > 0$ for all $x \in \mathbb{R}$, via $8000\,\mu(x) = (4000 x^2 - 3215)^2 + 31775 \ge 31775 > 0$.
+\item $\omega(x) = 2500 x^5 - 4075 x^3 + 1656 x$ is the unique (up to $\pm 1$) $5$-th snake polynomial associated with $\mu$, alternating at $\tau = (1,\, \frac{9}{10},\, \frac{4}{5},\, -\frac{4}{5},\, -\frac{9}{10},\, -1)$.
+\item Every $5$-th snake polynomial $\tilde{\omega}$ associated with $\mu$ satisfies $\|\tilde{\omega}'\|_{[-1,1]} = \|\omega'\|_{[-1,1]} = 1931$.
+\item Setting $p := \mu \in \mathcal{P}_4 \subset \mathcal{P}_5$, we have $|p(x)| \le \mu(x)$ on $[-1,1]$ and $|p'(1/2)| = |-2215| = 2215 > 1931 = \|\omega_\mu'\|_{[-1,1]}$.
+\end{enumerate}
+Hence $M_{1,\mu} > \|\omega_\mu'\|$, refuting the folklore conjecture.
+\end{theorem}
+
+\section{Algebraic Proof}
+
+\subsection*{Construction and Alternation}
+Define $R(x) := (1 - x)(5x - 4)^2 (10x + 9)^2 = -2500x^5 + 2000x^4 + 4075x^3 - 3215x^2 - 1656x + 1296$. Its even and negated odd parts are precisely
+\[
+  \mu(x) = \frac{R(x) + R(-x)}{2} = 2000x^4 - 3215x^2 + 1296, \qquad
+  \omega(x) = \frac{R(-x) - R(x)}{2} = 2500x^5 - 4075x^3 + 1656x.
+\]
+For every $x \in [-1,1]$, $\mu(x) - \omega(x) = R(x) \ge 0$ and $\mu(x) + \omega(x) = R(-x) \ge 0$, so $|\omega(x)| \le \mu(x)$. Moreover, $R(\tau_i)=0$ for $i \in \{0,2,4\}$ ($\tau_0=1, \tau_2=4/5, \tau_4=-9/10$) and $R(-\tau_i)=0$ for $i \in \{1,3,5\}$ ($\tau_1=9/10, \tau_3=-4/5, \tau_5=-1$), giving $\omega(\tau_i) = (-1)^i \mu(\tau_i)$ at all $6$ strictly decreasing nodes in $[-1,1]$.
+
+\subsection*{Uniqueness Up to Orientation}
+Over any linearly ordered field $F$, suppose $\omega_1, \omega_2 \in \mathcal{P}_n$ are both $n$-th snake polynomials for $\mu$ with signs $\varepsilon_1, \varepsilon_2 \in \{1,-1\}$ and alternation nodes $\tau^{(1)}, \tau^{(2)}$. Setting $\tilde{\omega}_2 = (\varepsilon_1 \varepsilon_2)\omega_2$ and applying the Lagrange leading-coefficient functional to $\omega_1 - \tilde{\omega}_2$ at $\tau^{(1)}$ gives
+\[
+  \varepsilon_1\bigl((\omega_1)_n - (\tilde{\omega}_2)_n\bigr)
+  = \sum_{i=0}^n \frac{\mu(\tau_i^{(1)}) - \varepsilon_1 (-1)^i \tilde{\omega}_2(\tau_i^{(1)})}{(-1)^i \prod_{j \ne i}(\tau_i^{(1)} - \tau_j^{(1)})} \ge 0.
+\]
+Swapping $\omega_1$ and $\tilde{\omega}_2$ at $\tau^{(2)}$ yields the opposite inequality, forcing $(\omega_1)_n = (\tilde{\omega}_2)_n$ and therefore $\omega_1(\tau_i^{(1)}) = \tilde{\omega}_2(\tau_i^{(1)})$ for all $0 \le i \le n$. By Ruffini's root-counting bound on $\mathcal{P}_n$, $\omega_1 = \tilde{\omega}_2$, so $\omega_2 = \pm \omega_1$.
+
+\subsection*{Exact Derivative Norm and Strict Exceedance}
+Differentiating $\omega$ gives $\omega'(x) = 12500x^4 - 12225x^2 + 1656$. For all $x \in [-1,1]$,
+\[
+  1931 - \omega'(x) = (1 - x^2)(12500x^2 + 275) \ge 0, \qquad
+  2000(\omega'(x) + 1931) = (5000x^2 - 2445)^2 + 1195975 > 0,
+\]
+while $\omega'(1) = 1931$. Thus $\|\tilde{\omega}'\|_{[-1,1]} = 1931$ for every $5$-th snake polynomial $\tilde{\omega}$ associated with $\mu$. By contrast, $p(x) := \mu(x) \in \mathcal{P}_4 \subset \mathcal{P}_5$ has $p'(x) = 8000x^3 - 6430x$, so $|p'(1/2)| = |-2215| = 2215 > 1931$. (In the Chebyshev basis, $\omega = \frac{625}{4}T_5 - \frac{475}{2}T_3 + \frac{649}{4}T_1$, outside Nikolov--Shadrin's non-negative/strictly-alternating criterion.)
+
+\end{document}

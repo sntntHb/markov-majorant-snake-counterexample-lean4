@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+title: "Disproof of Nikolov's Folklore Conjecture on Markov's Inequality with a Majorant in Lean 4"
+authors:
+  - alias: sntntHb
+repository-code: "https://github.com/sntntHb/markov-majorant-snake-counterexample-lean4"
+license: MIT
+date-released: 2026-12-03
+keywords:
+  - markov-inequality
+  - snake-polynomials
+  - polynomial-inequalities
+  - lean4
+references:
+  - type: article
+    title: "Open problems on polynomials, their zero distribution and related questions: 2023"
+    authors:
+      - family-names: Kryvonos
+        given-names: Liudmyla
+    year: 2023
+    identifiers:
+      - type: arxiv
+        value: "2312.07754"

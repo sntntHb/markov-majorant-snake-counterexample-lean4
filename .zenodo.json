@@ -1,0 +1,26 @@
+{
+  "title": "Disproof of Nikolov's Folklore Conjecture on Markov's Inequality with a Majorant (FORM-20709 / arXiv:2312.07754 in Lean 4)",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, zero external imports) formalization and exact rational verification refuting Geno Nikolov's folklore conjecture on Problem 1 (Markov inequality with a majorant) in arXiv:2312.07754 (Sofia_Open_problems.tex, lines 653-678) via an explicit smooth even strictly positive quartic majorant mu(x) = 2000 x^4 - 3215 x^2 + 1296 at degree n = 5, order k = 1.",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Markov inequality",
+    "snake polynomials",
+    "approximation theory",
+    "polynomial extremal problems",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2312.07754",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}
