@@ -3,6 +3,8 @@
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4216](https://img.shields.io/badge/unsolved--science-PR%20%234216-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4216)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24786389.svg)](https://doi.org/10.5281/zenodo.24786389)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24786388.svg)](https://doi.org/10.5281/zenodo.24786388)
 
 This repository resolves in the negative the folklore conjecture on **Problem 1: Markov inequality with a majorant** from Geno Nikolov's section (*Snake polynomials with positive Chebyshev expansions*, `Sofia_Open_problems.tex` lines 653–678) in Liudmyla Kryvonos (ed.), *Open problems on polynomials, their zero distribution and related questions: 2023* ([arXiv:2312.07754](https://arxiv.org/abs/2312.07754)):
 
