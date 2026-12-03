@@ -6,6 +6,7 @@ authors:
 repository-code: "https://github.com/sntntHb/markov-majorant-snake-counterexample-lean4"
 license: MIT
 date-released: 2026-12-03
+doi: "10.5281/zenodo.24786389"
 keywords:
   - markov-inequality
   - snake-polynomials
